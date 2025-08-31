@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Tasks</h2>
+<form method="get">
+    <input type="date" name="due_date" value="{{ request.GET.due_date }}">
+    <button type="submit">Filter by Date</button>
+</form>
+
+<ul>
+    {% for task in object_list %}
+        <li>
+            <a href="{% url 'task-detail' task.id %}">{{ task.title }}</a>
+            {% if task.is_completed %}
+                <strong>(Completed)</strong>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No tasks found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
